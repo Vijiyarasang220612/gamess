@@ -1,0 +1,217 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  animation: backgroundShift 15s infinite alternate ease-in-out;
+  overflow: hidden;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+h2 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px #0ff;
+  animation: fadeInSlide 2s ease-out forwards;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  animation: fadeIn 2s ease-in-out;
+}
+
+input[type="number"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  width: 250px;
+  margin-top: 10px;
+  background: #ffffff10;
+  color: #0ff;
+  border: 1px solid #0ff;
+  box-shadow: 0 0 0px #0ff;
+  transition: all 0.4s ease-in-out;
+}
+
+input[type="number"]:hover {
+  background-color: #ffffff20;
+  transform: scale(1.02);
+}
+
+input[type="number"]:focus {
+  box-shadow: 0 0 12px #0ff, 0 0 20px #00f2ff;
+  background-color: #ffffff30;
+  animation: glowPulse 1s infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 8px #0ff;
+  }
+  100% {
+    box-shadow: 0 0 18px #00f2ff;
+  }
+}
+
+button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  font-size: 1rem;
+  background: linear-gradient(45deg, #00f2ff, #8c52ff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #8c52ff, 0 0 30px #00f2ff;
+}
+
+button:disabled {
+  background: #444;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Button ripple animation on click */
+button:active::after {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: 50%;
+  left: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  animation: ripple 0.6s ease-out forwards;
+  z-index: 1;
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Message output styles */
+#msg {
+  font-size: 1.4rem;
+  margin-top: 20px;
+  min-height: 40px;
+  text-shadow: 0 0 5px #0ff;
+  text-align: center;
+  white-space: normal;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Animate message appearance (bounce + fade) */
+.animate-message {
+  animation: popIn 0.6s ease-out, fadeIn 1.2s ease-in;
+}
+
+/* Pop-in animation */
+@keyframes popIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* FadeIn used by popIn */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Win Animation */
+#msg.win {
+  animation: winPulse 1.5s infinite;
+  color: #00ff99;
+  text-shadow: 0 0 15px #00ff99, 0 0 25px #00ffcc;
+}
+
+@keyframes winPulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 10px #00ff99, 0 0 20px #00ffcc;
+  }
+  50% {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px #00ff99, 0 0 30px #00ffcc;
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 10px #00ff99, 0 0 20px #00ffcc;
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  h2 {
+    font-size: 2rem;
+  }
+
+  input[type="number"],
+  button {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  button {
+    margin-left: 0;
+  }
+}
